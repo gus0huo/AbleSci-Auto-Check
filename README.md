@@ -46,3 +46,38 @@
   {"email": "your_email@example.com", "password": "your_password", "cookie": ""},
   {"email": "your_email2@example.com", "password": "your_password2", "cookie": ""}
 ]
+cookie 留空即可，脚本会自动登录并填入
+添加/删除账号只需修改这个 JSON 数组
+PAT_TOKEN 创建方法：
+
+1.GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token
+2.Repository access → 选择本仓库
+3.Permissions → Workflows: Read and write + Contents: Read and write
+4.生成后复制 token，存入 Secret PAT_TOKEN
+3. 配置通知（以 Telegram 为例）
+1.Telegram 搜索 
+@BotFather
+ → /newbot → 获得 Token
+2.给你的 Bot 发送 /start
+3.浏览器访问 https://api.telegram.org/bot<TOKEN>/getUpdates，找到 "chat":{"id":123456} 中的数字
+4.将 Token 和 ID 分别存入 PUSH_TELEGRAM_BOT_TOKEN 和 PUSH_TELEGRAM_CHAT_ID
+4. 手动触发测试
+Actions → AbleSci Check-in → Run workflow
+
+🔄 切换签到时间模式
+无需修改任何代码，一键切换：
+
+1.GitHub 仓库 → Actions
+2.左侧选择 🔄 切换签到模式
+3.点击 Run workflow
+4.下拉框选择模式：
+fixed → 每天北京时间 06:00 固定签到
+random → 每天北京时间 06:00~07:59 随机签到
+5.点击绿色 Run workflow 按钮
+模式说明
+
+模式	触发时间	适用场景
+🟢 fixed	每天 06:00	追求稳定、固定时间习惯
+🔵 random	每天 06:00~07:59 随机	降低风控风险、避免固定规律
+当前模式存储在仓库根目录的 .checkin-mode 文件中，可在仓库页面直接查看。
+
