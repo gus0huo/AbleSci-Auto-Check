@@ -46,6 +46,8 @@
   {"email": "your_email@example.com", "password": "your_password", "cookie": ""},
   {"email": "your_email2@example.com", "password": "your_password2", "cookie": ""}
 ]
+
+## 
 cookie 留空即可，脚本会自动登录并填入
 添加/删除账号只需修改这个 JSON 数组
 PAT_TOKEN 创建方法：
