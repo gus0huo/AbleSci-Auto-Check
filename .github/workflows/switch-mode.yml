@@ -1,0 +1,34 @@
+name: "🔄 切换签到模式"
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '选择签到时间模式'
+        required: true
+        type: choice
+        options:
+          - fixed     # 固定时间 06:00
+          - random    # 随机时间 06:00~7:59
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.PAT_TOKEN }}
+
+      - name: "Write mode to .checkin-mode"
+        run: |
+          echo "${{ inputs.mode }}" > .checkin-mode
+          echo "✅ 已设置为「${{ inputs.mode }}」模式"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add .checkin-mode
+          git diff --staged --quiet || git commit -m "🔄 切换到 ${{ inputs.mode }} 模式 [skip ci]"
+          git push
