@@ -2,7 +2,7 @@ name: "Mode B - Random Trigger"
 
 on:
   schedule:
-    - cron: '30 22 * * *'    # AUTO-GENERATED 明日北京时间 6:30 签到
+    - cron: '21 22 * * *'    # AUTO-GENERATED 明日北京时间 6:21
   workflow_dispatch:
 
 jobs:
