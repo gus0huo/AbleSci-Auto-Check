@@ -2,7 +2,7 @@ name: "Mode B - Random Trigger"
 
 on:
   schedule:
-    - cron: '21 22 * * *'    # AUTO-GENERATED 明日北京时间 6:21
+    - cron: '30 22 * * *'    # AUTO-GENERATED 明日北京时间 6:30 签到
   workflow_dispatch:
 
 jobs:
@@ -13,6 +13,7 @@ jobs:
       - name: Check mode and trigger
         uses: actions/github-script@v7
         with:
+          github-token: ${{ secrets.PAT_TOKEN }}    # ✅ PAT 认证
           script: |
             let mode = 'fixed';
             try {
